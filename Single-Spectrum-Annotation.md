@@ -5,7 +5,7 @@
 The Single Spectrum Annotator allows users to easily annotate a single peptide spectrum by entering peptide and spectral information into the provided control panel. Data in this form is validated immediately upon entry and is sent to the server for processing when an annotation request is received. 
 
 <p align="center">
-    <img src="https://github.com/dbrademan/IPSA-dev/blob/master/Peptide%20Annotator/support/Wiki%20Images/BasicExample.gif" height="400" >
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/BasicExample.gif" height="400" >
 </p>
 
 ## Contents
@@ -53,7 +53,7 @@ Fill in the all applicable fields in the form, keeping the following stipulation
 ### Specifying Peptide Modifications
 
 <p align="center">
-    <img src="https://github.com/dbrademan/IPSA-dev/blob/master/Peptide%20Annotator/support/Wiki%20Images/AddCustomModification.gif">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/AddCustomModification.gif">
 </p>
 
 * To specify a peptide post-translational modifications (PTMs), use the multi-select dropdown placed under "Select Peptide Modification".
@@ -81,7 +81,7 @@ Fill in the all applicable fields in the form, keeping the following stipulation
 * Informative tooltips appear when most elements are hovered over. 
 
 <p align="left">
-    <img src="https://github.com/dbrademan/IPSA-dev/blob/master/Peptide%20Annotator/support/Wiki%20Images/Highlighting.gif" height="400">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/Highlighting.gif" height="400">
 </p>
 
 ----
@@ -91,7 +91,7 @@ Fill in the all applicable fields in the form, keeping the following stipulation
 * The X-axis supports pan & zoom functionality.
 
 <p align="left">
-    <img src="https://github.com/dbrademan/IPSA-dev/blob/master/Peptide%20Annotator/support/Wiki%20Images/VisualizationZooming.gif" height="400">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/VisualizationZooming.gif" height="400">
 </p>
 
 ----
@@ -102,7 +102,7 @@ Fill in the all applicable fields in the form, keeping the following stipulation
 * Double-clicking a label will return it to it's original position
 
 <p align="left">
-    <img src="https://github.com/dbrademan/IPSA-dev/blob/master/Peptide%20Annotator/support/Wiki%20Images/LabelPlacement.gif" height="400">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/LabelPlacement.gif" height="400">
 </p>
 
 ----
