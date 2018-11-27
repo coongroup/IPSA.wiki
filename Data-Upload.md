@@ -1,9 +1,9 @@
 # Overview
 
-IPSA has functionality built-in which allows multiple spectra to be uploaded and stored sever-side using the __Bulk Data Upload__ tab. Please refer to the below sections for instructions on how to upload your identifications to the server. Uploaded results can then be visualized using the __Visualize Uploaded Data__ tab. 
+IPSA has functionality built-in which allows multiple spectra to be uploaded and stored sever-side using the __Bulk Data Upload__ tab. Please refer to the below sections for instructions on how to upload your identifications to the server. Uploaded results can then be visualized using the __Visualize Uploaded Data__ tab. Only one set of identifications, spectral data, and modifications can be uploaded at a time.
 
 <p align="center">
-    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/FileUploadBase.gif" height="400" >
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/FileUploadBase.png" height="400" >
 </p>
 
 # Contents
@@ -14,6 +14,8 @@ IPSA has functionality built-in which allows multiple spectra to be uploaded and
     - [Example Identifications](#example-identifications)
 
 - [Uploading Spectral Data](#uploading-spectral-data)
+    - [MGF Conversion](#mgf-conversion)
+    - [MzML Conversion](#mzml-conversion)
 
 - [Uploading Modifications](#uploading-modifications)
 
@@ -23,7 +25,9 @@ IPSA has functionality built-in which allows multiple spectra to be uploaded and
 Peptide identifications can be uploaded to the server as a comma-separated value (CSV) file. This file provides the scan number, peptide sequence, precursor charge, and any modifications to the server to construct the peptide *in-silico* and links it to the correct mass spectrum using the scan number.
 
 ### Identification File Structure
-[Click here](https://github.com/coongroup/IPSA/tree/master/support/examples/ExampleIdentifications.csv) to see an example identification CSV file. The data contained in the file is read verbatim into the server's database, so **column order matters!!**
+[Click here](https://github.com/coongroup/IPSA/tree/master/support/examples/ExampleIdentifications.csv) to see an example identification CSV file. Some things to note: 
+* The data contained in the file is read verbatim into the server's database, so **column order matters!!**
+* All scan numbers must be unique. If a scan number duplicated in the upload file, processing will error out later.
 
 The identification file should contain 4 columns with headers containing the following information:
 * **Scan** - The scan number associated with this peptide sequence.
@@ -39,7 +43,7 @@ The identification file should contain 4 columns with headers containing the fol
 
 ### Example Identifications
 
-|Scan |Sequence|Charge|Modification|
+|Scan|Sequence|Charge|Modification|
 |-----|-----|-----|-----|
 |49881|ANVVVHCASPMHGQNPDIYDIVNVK|3|carbamidomethyl C:7|
 |50869|DNFWEMGDQGPCGPCSEIHYDR|3|carbamidomethyl C:12;carbamidomethyl C:15|
@@ -50,16 +54,49 @@ The identification file should contain 4 columns with headers containing the fol
 |61094|AREFEAGSQNANLLPIAANEFNLR|3||
 |61114|LSLHEPYTVEGVSPDDLmLTACLAASR|3|oxidation of M:18;carbamidomethyl C:22|
 |61754|REQDVPLIVPVVNPEHLDIVAQK|3||
-|63966|SANLMAGHWVAISGAAGGLGSLAVQYAK|2||
-|65026|RYTNPVVIQGAGAGAAVTAAGVLGDVIK|3||
-|65313|LSLHEPYTVEGVSPDDLMLTACLAASR|3|carbamidomethyl C:22|
-|65510|NQDLFADGEASAQLSNATTEMANLSNQVNSLSK|3||
-|65593|RGSYVmNLLSDAAQSETWPAIKPLLTK|3|oxidation of M:6|
-|65672|NGDEPSVLLAYWTPETNNSACTATIAEVPR|3|carbamidomethyl C:21|
-|65836|AGALHGIAQDSTPWIFNEDDTPADYFGEQLAK|3||
-|66193|AFNQVEIRPEMLGHYLGEFSITYTPVR|3||
-|66402|AVEFAEQLLANPVMKPIGLAAR|2||
-|67548|RGSYVMNLLSDAAQSETWPAIKPLLTK|3||
-|67590|TIHLINEALDLEELQDTDLNAIALAK|3||
 
+## Uploading Spectral Data
+Spectral data can be uploaded to the server in generic spectral data formats **MGF** or **mzML**. These files can be generated using data conversion tools such as MSConvert, part of the [ProteoWizard toolkit](http://proteowizard.sourceforge.net/). After conversion, resulting MGF or mzML files can be uploaded using the Upload Peak List section of the upload page.
 
+### MGF Conversion
+* Browse and select the desired file to convert. 
+* Set *output format* to **mgf**.
+* Check *TPP compatibility*.
+* Set filter *Peak Picking, msLevel 2* and add it. This filter must be first.
+* Set *MS Level* to 2. IPSA does not use any data from the MS1 level. 
+
+<p align="center">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/MgfConversion.gif" height="400" >
+</p>
+
+### MzML Conversion
+* Browse and select the desired file to convert. 
+* Set *output format* to **mzML**.
+* Binary encoding precision can be set to 64-bit or 32-bit. 
+	* 32-bit files will be smaller and will upload faster.
+* Check *Write index*.
+* (Optional) Check *Use zlib compression*. 
+	* Compressed data will make files smaller and will upload faster
+* Check *TPP compatibility*.
+* Set filter *Peak Picking, msLevel 2* and add it. This filter must be first.
+* Set *MS Level* to 2. IPSA does not use any data from the MS1 level. 
+
+<p align="center">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/MzmlConversion.gif" height="400" >
+</p>
+
+## Uploading Modifications
+Finally, peptide modifications can be uploaded to the server as a comma-separated value (CSV) file. This file contains possible modification names and their respective mass shifts. This information is used to link the modification mass shifts to the names and locations provided in the uploaded [identifications file](#identification-file-structure)
+
+### Modification File Structure
+[Click here](https://github.com/coongroup/IPSA/tree/master/support/examples/ExampleModifications.csv) to see an example Modifications CSV file.
+
+The modification file should contain 2 columns with headers containing the following information:
+* **Modification Name** - The name of the post-translational modification. 
+    * This should match the modificatio name in the identifications file
+* **Modification Mass** - The mass shift in Daltons of the post-translational modification. 
+
+|Modification Name|Modification Mass|
+|-----|-----|
+|carbamidomethyl C|57.02146372|
+|oxidation of M|15.99491462|
