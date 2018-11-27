@@ -22,7 +22,7 @@ The *Single Spectrum Annotator* allows users to easily annotate a peptide mass s
 
 ### Entering Peptide and Spectral Data
 <p align="left">
-    <img src="https://github.com/dbrademan/IPSA-dev/blob/master/Peptide%20Annotator/support/Wiki%20Images/InputForm.png" height="600">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/InputForm.png" height="600">
 </p>
 
 Fill in the all applicable fields in the form with the following conditions:
