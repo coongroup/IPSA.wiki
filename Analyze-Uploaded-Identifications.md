@@ -19,7 +19,7 @@ The *Visualize Uploaded Data* tab allows users to easily search and annotate an 
 ### Visualization Generation
 
 <p align="left">
-    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/VisualizeUploadedDataForm.png" height="600">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/VisualizeUploadedDataForm.png" height="400">
 </p>
 
 * Select an uploaded peptide from the *Select Uploaded Sequence* dropdown. 
