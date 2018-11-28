@@ -3,7 +3,7 @@
 ## Overview
 
 <p align="left">
-    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/BasicVisualizeUploadedData.gif" height="600">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/BasicVisualizeUploadedData.gif" height="400">
 </p>
 
 The *Visualize Uploaded Data* tab allows users to easily search and annotate an uploaded peptide mass spectrum using a web form similar to that found in the [Single Spectrum Annotator](https://github.com/coongroup/IPSA/wiki/Single-Spectrum-Annotation). Additionally, this page can be used to bulk process all uploaded identifications and output a set of files containing all detected fragment ions and summary statistics. 
