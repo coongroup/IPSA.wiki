@@ -11,9 +11,8 @@ The *Visualize Uploaded Data* tab allows users to easily search and annotate an 
 ## Contents
 
 - [Visualization Generation](#visualization-generation)
- 
 - [Bulk Annotation](#bulk-annotation)
-    - [File Structures](#file-structures)
+- [Exported File Structures](#exported-file-structures)
 
 ## Instructions
 
@@ -49,5 +48,4 @@ IPSA provides functionality to simultaneously process all uploaded data to gener
 
 * IPSA then takes these settings and serially annotates each uploaded peptide tandem mass spectra, writing the results to a set of CSV files to be downloaded upon completion. 
 
-#### File Structures
- 
+### Exported File Structures
