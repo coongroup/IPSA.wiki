@@ -2,32 +2,33 @@
 
 ## Overview
 
-The *Visualize Uploaded Data* tab allows users to easily search and annotate an uploaded peptide mass spectrum using a web form similar to that found in the [Single Spectrum Annotator](https://github.com/coongroup/IPSA/wiki/Single-Spectrum-Annotation). Additionally, this page can be used to bulk process all uploaded identifications and output a set of files containing all detected fragment ions and summary statistics. 
-
-## Contents
-
-- [Single Peptide Annotation](#single-peptide-annotation)
- 
-- [Bulk Processing](#results-export)
-
-## Instructions
-
-### Single Peptide Annotation
 <p align="left">
     <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/BasicVisualizeUploadedData.gif" height="600">
 </p>
 
-Fill in the all applicable fields in the form with the following conditions:
+The *Visualize Uploaded Data* tab allows users to easily search and annotate an uploaded peptide mass spectrum using a web form similar to that found in the [Single Spectrum Annotator](https://github.com/coongroup/IPSA/wiki/Single-Spectrum-Annotation). Additionally, this page can be used to bulk process all uploaded identifications and output a set of files containing all detected fragment ions and summary statistics. 
 
-* Peptide sequences are constructed from the one letter abbreviations of the [20 canonical amino acids](https://molbiol-tools.ca/Amino_acid_abbreviations.htm).
+## Contents
 
-* The precursor is multiply charged i.e. (_z_&#8203; &GreaterEqual; +2; _z_&#8203; &leq; -2)
+- [Visualization Generation](#visualization-generation)
+ 
+- [Bulk Annotation](#bulk-annotation)
+    - [File Structures](#file-structures)
+
+## Instructions
+
+### Visualization Generation
+
+<p align="left">
+    <img src="https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/VisualizeUploadedDataForm.png" height="600">
+</p>
+
+* Select an uploaded peptide from the *Select Uploaded Sequence* dropdown. 
+    * This list is searchable by peptide sequence or scan number. 
+
+* The precursor charge is extracted from the uploaded identification file and is fixed.
 
 * The fragment charge must be less than the precursor charge.
-
-* The spectral data has been *centroided*. 
-
-    * Each row in the spectral data matrix is interpreted to be a unique _m/z_ feature. As such, profile data may be misinterpreted by the software.
 
 * [Peptide fragmentation patterns](https://en.wikipedia.org/wiki/De_novo_peptide_sequencing#Peptide_fragmentation) and neutral losses can be easily specified using the provided buttons.
 
@@ -40,3 +41,13 @@ Fill in the all applicable fields in the form with the following conditions:
 * Visualization colors can be customized using the available color selectors.
 
 * Generate the annotated spectrum by clicking the "Generate Chart" button
+
+### Bulk Annotation
+IPSA provides functionality to simultaneously process all uploaded data to generate a set of summary ion statistics for each peptide and a list of all matched fragment ions for all provided spectra. This can be done by clicking the red *Export Fragment Ion Statistics* button. 
+
+* Bulk annotation extracts the **Fragment Tolerance**, **Matching Threshold**, and **Fragmentation/Neutral Loss Schema** from the web form on the *Visualize Uploaded Data* page.
+
+* IPSA then takes these settings and serially annotates each uploaded peptide tandem mass spectra, writing the results to a set of CSV files to be downloaded upon completion. 
+
+#### File Structures
+ 
