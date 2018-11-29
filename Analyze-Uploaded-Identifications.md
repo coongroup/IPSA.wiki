@@ -49,6 +49,27 @@ IPSA provides functionality to simultaneously process all uploaded data to gener
 * IPSA then takes these settings and serially annotates each uploaded peptide tandem mass spectra, writing the results to a set of CSV files to be downloaded upon completion. 
 
 ### Exported File Structures
-After bulk analysis, IPSA will prompt the download of a zipped file containing two CSV files. The first of these files is a summary statistics file, which provides an overview of the uploaded peptides, the number of matched peptide fragments to spectral features, the unique number of peptide backbone bond broken (derived from the fragment ions), and the ion current explained by detected fragment ions.
+After bulk analysis, IPSA will prompt the download of a zipped file containing two CSV files. The first of these files is a summary statistics file, which provides an overview of the following values at the peptide level:
+* Scan number
+* Peptide sequence
+* Theoretical precursor *m/z*
+* Precursor charge
+* Post-translational modifications.
+* The number of matched theoretical peptide fragments to spectral features
+* The unique number of peptide backbone bond broken (derived from the fragment ions)
+* The total ion current explained by detected fragment ions
 
-[View an Example Summary File](https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/Example%20Data/ExampleBulkExport_Summary.csv)
+[View an example summary file](https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/Example%20Data/ExampleBulkExport_Summary.csv)
+
+The second of the bulk analysis files is a detailed statistics file focusing on all detected fragment ions in the experiment. This file contains:
+* Scan number
+* Fragment type i.e. *a*/*b*/*c*, *x*/*y*/*z*
+* Fragment ion series number
+* Neutral loss (if any)
+* Fragment charge
+* Absolute and relative ion intensity
+* Experimental and theoretical *m/z*
+* Mass error (ppm or Da depending on settings)
+* Amount of the total ion current explained by the spectral feature.
+
+[View an example fragment file](https://github.com/coongroup/IPSA/blob/master/support/Wiki%20Images/Example%20Data/ExampleBulkExport_Fragments.csv)
