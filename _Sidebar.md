@@ -6,3 +6,4 @@ Tutorials
 - [Analyzing Uploaded Identifications](https://github.com/coongroup/IPSA/wiki/Analyze-Uploaded-Identifications)
 - [Hosting IPSA on a Private Server](https://github.com/coongroup/IPSA/wiki/Private-Hosting)
 - [Using IPSA as an Angular Directive](https://github.com/coongroup/IPSA/wiki/IPSA-Directive)
+- [Running IPSA using Docker](https://github.com/coongroup/IPSA/wiki/Docker)
