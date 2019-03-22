@@ -48,9 +48,13 @@ Once the above mentioned files are included in your web page, the spectrum rende
 ```
 
 **annotated-spectrum** is the name of the directive.
-*plotdata* is an attribute which passes the Javascript object *myData.plotData* to the directive. 
-*peptide* is an attribute which passes the Javascript object *myData.peptide* to the directive. 
-*settings* is an attribute which passes the Javascript object *myData.settings* to the directive. 
+
+  *plotdata* is an attribute which passes the Javascript object *myData.plotData* to the directive. 
+
+  *peptide* is an attribute which passes the Javascript object *myData.peptide* to the directive. 
+
+  *settings* is an attribute which passes the Javascript object *myData.settings* to the directive. 
+
 
 
 
