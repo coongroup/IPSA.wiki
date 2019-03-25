@@ -1,6 +1,8 @@
 # Overview
 The documents and code used to run IPSA can easily be ported over to a private server instance. This section of the wiki is meant to guide the user through the process of uploading the source code, configuring the database, and updating configuration files. 
 
+Alternatively, refer to the precompiled Docker image [located here on the GitHub Wiki](https://github.com/coongroup/IPSA/wiki/Docker)
+
 # Contents
 
 - [Server Configuration](#server-configuration)
