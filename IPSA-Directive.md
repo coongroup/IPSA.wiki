@@ -23,8 +23,6 @@ First, the following files need to be included in your web page.
 
     `Angular.js` [Angular v1.6.5](https://raw.githubusercontent.com/coongroup/IPSA/master/support/js/external/angular.min.js)
 
-    `Bootstrap.js` [v2.5.0, grid-based templating for HTML](https://raw.githubusercontent.com/coongroup/IPSA/master/support/js/external/ui-bootstrap-tpls-2.5.0.min.js)
-
     `lodash.js` [Array Manipulation](https://raw.githubusercontent.com/coongroup/IPSA/master/support/js/external/lodash.min.js)
 
     `d3.vs.min.js` [D3 version 3 codebase](https://raw.githubusercontent.com/coongroup/IPSA/master/support/js/external/d3.v3.min.js)
@@ -37,14 +35,20 @@ First, the following files need to be included in your web page.
 
     `PeptideAnnotator.css` [IPSA's custom styling](https://raw.githubusercontent.com/coongroup/IPSA/master/support/css/internal/PeptideAnnotator.css)
 
-    `Bootstrap.css` [Bootstrap styling](https://raw.githubusercontent.com/coongroup/IPSA/master/support/css/internal/PeptideAnnotator.css) Used in the custom website example shown above
-
     `Inconsolata.css` [Style sheet for Inconsolata font](https://raw.githubusercontent.com/coongroup/IPSA/master/support/css/external/Inconsolata.css)
 
     `Open+Sans.css` [Style sheet for Open Sans font](https://raw.githubusercontent.com/coongroup/IPSA/master/support/css/external/Open+Sans.css.css)
 
     `Montserrat.css` [Style sheet for Montserrat font](https://raw.githubusercontent.com/coongroup/IPSA/master/support/css/external/Montserrat.css)
    
+* **Optional Dependencies**
+
+    These two files aren't required, but allow you to easily resize IPSA using [Bootstrap's](https://getbootstrap.com/docs/4.3/getting-started/introduction/) grid-based templating. IPSA will automatically size itself to fill the container it's inside. We used Bootstrap in the custom website example shown below.
+ 
+    `Bootstrap.js` [v2.5.0, grid-based templating for HTML](https://raw.githubusercontent.com/coongroup/IPSA/master/support/js/external/ui-bootstrap-tpls-2.5.0.min.js)
+
+    `Bootstrap.css` [Bootstrap styling](https://raw.githubusercontent.com/coongroup/IPSA/master/support/css/internal/PeptideAnnotator.css)
+
 ----
 ### Using The IPSA Directive
 *If you're unfamiliar with Angular syntax, I'd first suggest you check out some introductory material [here](https://www.w3schools.com/angular/).*
@@ -103,8 +107,7 @@ Once the above mentioned files are included in your web page, the spectrum rende
 
 * MyCustomJavascript.js
 ```js
-// This javascript file populates IPSA's rendered spectrum with randomly generated data using the 
-// peptide sequence TESTPEPTIDE in a +2 charge state.
+// This javascript file populates IPSA's rendered spectrum with randomly generated data.
 
 
 // link IPSA to this custom javascript file
@@ -130,35 +133,35 @@ myApp.controller('plotCtrl', function($scope, $log, $http) {
   }
 
   $scope.myData = {
-  	// $scope.myData.plotData contains arrays which correspond to your spectral data and annotations
+    // $scope.myData.plotData contains arrays which correspond to your spectral data and annotations
     plotData: 
     {
-      x: [ ],									// (float) spectral peak m/z values
-      y: [ ],									// (float) spectral peak intensities (absolute, relative, ect.)
-      color: [ ],							// (string) spectral peak colors in HEX format
-      label: [ ],							// (string) text to include over an annotated spectral peak
-      labelCharge: [ ],				// (int) the charge states of annotated fragments
-      neutralLosses: [ ],			// (string) neutral losses of an annotated spectral peak (if applicable)
-      barwidth: [ ],					// (int) width of rendered spectral peaks (1 is suggested)
-      massError: [ ], 				// (string) mass error of annotated spectral peak. 
-      theoMz: [ ],						// (float) theoreatical m/z of an annotated spectral peak.
+      x: [ ],				// (float) spectral peak m/z values
+      y: [ ],				// (float) spectral peak intensities (absolute, relative, ect.)
+      color: [ ],			// (string) spectral peak colors in HEX format
+      label: [ ],			// (string) text to include over an annotated spectral peak
+      labelCharge: [ ],			// (int) the charge states of annotated fragments
+      neutralLosses: [ ],		// (string) neutral losses of an annotated spectral peak (if applicable)
+      barwidth: [ ],			// (int) width of rendered spectral peaks (1 is suggested)
+      massError: [ ], 			// (string) mass error of annotated spectral peak. 
+      theoMz: [ ],			// (float) theoreatical m/z of an annotated spectral peak.
       percentBasePeak: [ ],		// (float) relative intensity of a spectral peak.
-      TIC: 0									// (float) total ion current for this spectrum.
+      TIC: 0				// (float) total ion current for this spectrum.
     },
     // $scope.myData.peptide contains data pertaining to your peptide sequence, precursor mz, precurosor charge 
     peptide: 
     {
-      sequence: "TESTPEPTIDE", 	// (string) peptide sequence
+      sequence: "TESTPEPTIDE", 	        // (string) peptide sequence
       precursorMz: 609.77229,		// (float) precursor mz
-      precursorCharge: 2,				// (int) precursor charge
+      precursorCharge: 2,		// (int) precursor charge
       mods: populateMods("TESTPEPTIDE") // (string) modifications for each amino acid
     },
     // $scope.myData.settings contains values which handles several annotation settings
     settings: 
     {
-      toleranceThreshold: 0,	// 
-      toleranceType: "",			// (string) "ppm" or "Da"
-      ionizationMode: ""			// (string) "+" or "-"
+      toleranceThreshold: 0,	        // (float) maximum allowed mass error 
+      toleranceType: "",	        // (string) "ppm" or "Da"
+      ionizationMode: ""	        // (string) "+" or "-"
     }
   };
 
